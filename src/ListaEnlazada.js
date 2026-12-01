@@ -8,26 +8,53 @@ class ListaEnlazada {
     }
 
     agregarAlFinal(dato) {
-        new Nodo(dato)
+        const nuevoNodo = new Nodo(dato)
         if (this.cabeza === null) {
-            this.cabeza = Nodo.dato
-            this.cola = Nodo.dato
+            this.cabeza = nuevoNodo
+            this.cola = nuevoNodo
         } else {
-            this.dato.siguiente = Nodo.dato
-            this.cola = Nodo.dato
+            this.cola.siguiente = nuevoNodo
+            this.cola = nuevoNodo
         }
         this.tamanio = this.tamanio + 1
     }
 
     agregarAlInicio(dato) {
-        new Nodo(dato)
+        const nuevoNodo = new Nodo(dato)
         if (this.cabeza === null) {
-            this.cabeza = Nodo.dato
-            this.cola = Nodo.dato
+            this.cabeza = nuevoNodo
+            this.cola = nuevoNodo
         } else {
-            this.dato.siguiente = Nodo.dato.cabeza
-            this.dato.cabeza = Nodo(dato) 
+            nuevoNodo.siguiente = this.cabeza
+            this.cabeza = nuevoNodo
         }
+        this.tamanio = this.tamanio + 1
+    }
+
+    recorrer(callback) {
+        let actual = this.cabeza
+        while (actual !== null) {
+            actual.dato(callback)
+            actual = actual.siguiente
+        }
+    }
+
+    aArreglo() {
+        const arregloNuevo = []
+        let actual = this.cabeza
+        while (actual !== null) {
+            arregloNuevo.push(actual.dato)
+            actual = actual.siguiente
+        }
+        return arregloNuevo
+    }
+
+    estaVacia() {
+        return (this.tamanio === 0)
+    }
+
+    obtenerTamanio() {
+        return this.tamanio
     }
 }
 
