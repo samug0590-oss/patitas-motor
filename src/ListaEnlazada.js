@@ -34,7 +34,7 @@ class ListaEnlazada {
     recorrer(callback) {
         let actual = this.cabeza
         while (actual !== null) {
-            actual.dato(callback)
+            callback(actual.dato)
             actual = actual.siguiente
         }
     }
