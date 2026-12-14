@@ -236,3 +236,32 @@ cabeza --> [ D | * ] --> [ A | * ] --> [ B | * ] --> [ C | null ] <-- cola
 
 Cambia: la cabeza pasa a ser el nuevo nodo D , el nuevo nodo apunta a la cabeza anterior ,tamanio (de 3 a 4)
 No cambia: cola, nodo A, nodo B, nodo C
+
+## Minireto 3 (Patitas): corregir un historial sin perder el resto
+
+### Decisiones
+- Que devuelve insertarDespuesDe cuando no encuentra la referencia: false
+- Se devuelve el dato (no el nodo) en buscar y eliminar porque: 
+
+### Dibujos
+(Eliminar cabeza, medio y cola; quitar el unico nodo; insertar en medio.)
+
+### Orden de las asignaciones al insertar en medio
+Primero: ... Despues: ... Si se invirtiera: ... (que se perderia)
+
+### Por que localizar el anterior a la cola exige recorrer
+...
+
+### Complejidad
+| Metodo | Tiempo | Espacio extra | Justificacion |
+|--------|--------|---------------|---------------|
+| buscar | ... | ... | ... |
+| insertarDespuesDe | ... | ... | ... |
+| eliminar | ... | ... | ... |
+
+### Resultados de las seis situaciones
+(Salida de la terminal.)
+Prueba de romper la clase: ...
+
+### Dificultades
+...

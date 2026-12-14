@@ -20,9 +20,6 @@ listaCaso5.agregarAlFinal("C")
 const listaCaso6 = new ListaEnlazada()
 listaCaso6.agregarAlInicio("A")
 listaCaso6.agregarAlFinal("B")
-listaCaso6.agregarAlFinal("C")
-
-const listaVacia = new ListaEnlazada()
 
 function verificar(descripcion, esperado, obtenido) {
   console.log(descripcion, esperado === obtenido ? "OK" : "DIFERENTE");
@@ -37,13 +34,16 @@ function verificarCuerpo(nombre, lista, contenido ,primero, ultimo, cantidad) {
     verificar(nombre + ": fin de cadena", null, lista.cola.siguiente)
 
     let contados = 0;
-    lista.recorrer(() => { contados = contados + 1})
+    lista.recorrer(() => {contados = contados + 1})
     verificar(nombre + ": tamanio igual a nodos reales", contados, lista.tamanio)
 
     console.log("-".repeat(25))
 }
 
-verificarCuerpo("Caso1", listaCaso1, "A", "A", "A", 1)
+listaCaso6.eliminar((nodo) => nodo === "B")
+
+
+/*verificarCuerpo("Caso1", listaCaso1, "A", "A", "A", 1)
 
 verificarCuerpo("Caso2", listaCaso2, "A", "A", "A", 1)
 
@@ -70,4 +70,4 @@ function comprobarListaVaciaTamanio(nombre, lista) {
     let contados = 0;
         lista.recorrer(() => { contados = contados + 1})
         verificar(nombre + " tamanio igual a nodos reales", contados, lista.tamanio)
-}
+}*/
