@@ -133,6 +133,60 @@ class ListaEnlazada {
         return actual.dato;
     }
 
+    // ===== MiniReto 7: operaciones por posicion (las usa el Editor para deshacer) =====
+
+    // Devuelve la posicion (desde 0) del primer dato que cumple la condicion, o -1.
+    indiceDe(condicion) {
+        let actual = this.cabeza;
+        let indice = 0;
+        while (actual !== null) {
+            if (condicion(actual.dato)) {
+                return indice;
+            }
+            actual = actual.siguiente;
+            indice = indice + 1;
+        }
+        return -1;
+    }
+
+    // Inserta para que el dato quede en la posicion indicada (0 a tamanio). true/false.
+    insertarEn(indice, dato) {
+        if (indice < 0 || indice > this.tamanio) {
+            return false;
+        }
+        if (indice === 0) {
+            this.agregarAlInicio(dato);
+            return true;
+        }
+        if (indice === this.tamanio) {
+            this.agregarAlFinal(dato);
+            return true;
+        }
+        let anterior = this.cabeza;
+        for (let i = 0; i < indice - 1; i++) {
+            anterior = anterior.siguiente;
+        }
+        const nuevoNodo = new Nodo(dato);
+        nuevoNodo.siguiente = anterior.siguiente;
+        anterior.siguiente = nuevoNodo;
+        this.tamanio = this.tamanio + 1;
+        return true;
+    }
+
+    // Elimina el dato de la posicion indicada y lo devuelve; null si no existe.
+    eliminarEn(indice) {
+        if (indice < 0 || indice >= this.tamanio) {
+            return null;
+        }
+        let anterior = null;
+        let actual = this.cabeza;
+        for (let i = 0; i < indice; i++) {
+            anterior = actual;
+            actual = actual.siguiente;
+        }
+        return this._quitar(anterior, actual);
+    }
+
 
 }
 
