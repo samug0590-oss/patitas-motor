@@ -1,0 +1,12 @@
+{
+  "name": "patitas-motor",
+  "version": "1.0.0",
+  "description": "Motor de historiales clinicos de la clinica veterinaria Patitas: listas enlazadas, colas, pilas y recursion",
+  "scripts": {
+    "demo": "node demo.js",
+    "reporte": "node src/reporte.js",
+    "simulacion": "node src/simulacion.js",
+    "test": "node pruebas/todo.js"
+  },
+  "license": "UNLICENSED"
+}
