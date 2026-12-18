@@ -125,6 +125,86 @@ function buscarCategoria(categoria, nombre) {
     return null;
 }
 
+const DESCUENTO_PAQUETE = 0.1;
+
+// Devuelve el objeto del servicio o null. Si una rama lo encuentra, se propaga de inmediato.
+function buscarServicio(categoria, nombre) {
+    const buscado = normalizar(nombre);
+    for (const servicio of serviciosDe(categoria)) {
+        if (normalizar(servicio.nombre) === buscado) {
+            return servicio;
+        }
+    }
+    for (const hija of hijasDe(categoria)) {
+        const encontrado = buscarServicio(hija, nombre);
+        if (encontrado !== null) {
+            return encontrado;
+        }
+    }
+    return null;
+}
+
+// Cada categoria antepone su nombre al camino que recibio de su hija. null si no existe.
+function rutaDeServicio(categoria, nombre) {
+    const buscado = normalizar(nombre);
+    for (const servicio of serviciosDe(categoria)) {
+        if (normalizar(servicio.nombre) === buscado) {
+            return [categoria.nombre, servicio.nombre];
+        }
+    }
+    for (const hija of hijasDe(categoria)) {
+        const camino = rutaDeServicio(hija, nombre);
+        if (camino !== null) {
+            return [categoria.nombre, ...camino];
+        }
+    }
+    return null;
+}
+
+// Suma de los precios de toda la rama, SIN descuento.
+function sumaDeLaRama(categoria) {
+    let total = 0;
+    for (const servicio of serviciosDe(categoria)) {
+        total = total + servicio.precio;
+    }
+    for (const hija of hijasDe(categoria)) {
+        total = total + sumaDeLaRama(hija);
+    }
+    return total;
+}
+
+// El descuento del 10 % se aplica UNA sola vez, sobre la suma total de la rama.
+function precioPaquete(categoria) {
+    return Math.round(sumaDeLaRama(categoria) * (1 - DESCUENTO_PAQUETE));
+}
+
+// Version equivocada, solo para el contraste de la bitacora: descuenta en cada nivel.
+function precioPaqueteDescuentoRepetido(categoria) {
+    let suma = 0;
+    for (const servicio of serviciosDe(categoria)) {
+        suma = suma + servicio.precio;
+    }
+    for (const hija of hijasDe(categoria)) {
+        suma = suma + precioPaqueteDescuentoRepetido(hija);
+    }
+    return Math.round(suma * (1 - DESCUENTO_PAQUETE));
+}
+
+// Incluye ambos limites.
+function serviciosEnRango(categoria, minimo, maximo) {
+    const resultado = [];
+    for (const servicio of serviciosDe(categoria)) {
+        if (servicio.precio >= minimo && servicio.precio <= maximo) {
+            resultado.push(servicio);
+        }
+    }
+    for (const hija of hijasDe(categoria)) {
+        for (const servicio of serviciosEnRango(hija, minimo, maximo)) {
+            resultado.push(servicio);
+        }
+    }
+    return resultado;
+}
 
 module.exports = {
     catalogo,
@@ -135,3 +215,10 @@ module.exports = {
     formatoPesos
 };
 
+Object.assign(module.exports, {
+    buscarServicio,
+    rutaDeServicio,
+    precioPaquete,
+    precioPaqueteDescuentoRepetido,
+    serviciosEnRango
+});
