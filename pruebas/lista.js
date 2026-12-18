@@ -1,73 +1,53 @@
-const ListaEnlazada = require('../src/ListaEnlazada')
+// MiniReto 2: los seis casos de insercion en los extremos, mas la lista vacia.
+const ListaEnlazada = require("../src/estructuras/ListaEnlazada");
+const { verificar, verificarLista, resumen } = require("./ayuda");
 
-const listaCaso1 = new ListaEnlazada()
-listaCaso1.agregarAlFinal("A")
+const vacia = new ListaEnlazada();
+verificarLista("Lista vacia", vacia, [], null, null, 0);
+verificar("Lista vacia: estaVacia", true, vacia.estaVacia());
+let llamadas = 0;
+vacia.recorrer(() => { llamadas = llamadas + 1; });
+verificar("Lista vacia: recorrer no ejecuta el callback", 0, llamadas);
 
-const listaCaso2 = new ListaEnlazada()
-listaCaso2.agregarAlInicio("A")
+const caso1 = new ListaEnlazada();
+caso1.agregarAlFinal("A");
+verificarLista("Caso 1 (vacia, al final)", caso1, ["A"], "A", "A", 1);
 
-const listaCaso3 = new ListaEnlazada()
-listaCaso3.agregarAlInicio("A")
+const caso2 = new ListaEnlazada();
+caso2.agregarAlInicio("A");
+verificarLista("Caso 2 (vacia, al inicio)", caso2, ["A"], "A", "A", 1);
 
-const listaCaso4 = new ListaEnlazada()
-listaCaso4.agregarAlInicio("A")
+const caso3 = new ListaEnlazada();
+caso3.agregarAlFinal("A");
+caso3.agregarAlFinal("B");
+verificarLista("Caso 3 (un nodo, al final)", caso3, ["A", "B"], "A", "B", 2);
 
-const listaCaso5 = new ListaEnlazada()
-listaCaso5.agregarAlInicio("A")
-listaCaso5.agregarAlFinal("B")
-listaCaso5.agregarAlFinal("C")
+const caso4 = new ListaEnlazada();
+caso4.agregarAlFinal("A");
+caso4.agregarAlInicio("B");
+verificarLista("Caso 4 (un nodo, al inicio)", caso4, ["B", "A"], "B", "A", 2);
 
-const listaCaso6 = new ListaEnlazada()
-listaCaso6.agregarAlInicio("A")
-listaCaso6.agregarAlFinal("B")
+const caso5 = new ListaEnlazada();
+["A", "B", "C"].forEach((d) => caso5.agregarAlFinal(d));
+caso5.agregarAlFinal("D");
+verificarLista("Caso 5 (varios, al final)", caso5, ["A", "B", "C", "D"], "A", "D", 4);
 
-function verificar(descripcion, esperado, obtenido) {
-  console.log(descripcion, esperado === obtenido ? "OK" : "DIFERENTE");
+const caso6 = new ListaEnlazada();
+["A", "B", "C"].forEach((d) => caso6.agregarAlFinal(d));
+caso6.agregarAlInicio("D");
+verificarLista("Caso 6 (varios, al inicio)", caso6, ["D", "A", "B", "C"], "D", "C", 4);
+
+const mezcla = new ListaEnlazada();
+["A", "B", "C"].forEach((d) => mezcla.agregarAlFinal(d));
+mezcla.agregarAlInicio("X");
+mezcla.agregarAlInicio("Y");
+verificarLista("Operaciones mezcladas", mezcla, ["Y", "X", "A", "B", "C"], "Y", "C", 5);
+verificar("estaVacia es false con datos", false, mezcla.estaVacia());
+
+const grande = new ListaEnlazada();
+for (let i = 1; i <= 1000; i++) {
+    grande.agregarAlFinal(i);
 }
+verificarLista("Lista de 1.000", grande, grande.aArreglo(), 1, 1000, 1000);
 
-function verificarCuerpo(nombre, lista, contenido ,primero, ultimo, cantidad) {
-    verificar(nombre + ": contenido", contenido, lista.aArreglo().join(",") )
-    verificar(nombre + ": primero", primero, lista.cabeza.dato)
-    verificar(nombre + ": ultimo", ultimo, lista.cola.dato)
-    verificar(nombre + ": cantidad", cantidad, lista.tamanio)
-    verificar(nombre + ": un solo nodo", cantidad === 1, lista.cabeza === lista.cola)
-    verificar(nombre + ": fin de cadena", null, lista.cola.siguiente)
-
-    let contados = 0;
-    lista.recorrer(() => {contados = contados + 1})
-    verificar(nombre + ": tamanio igual a nodos reales", contados, lista.tamanio)
-
-    console.log("-".repeat(25))
-}
-
-listaCaso6.eliminar((nodo) => nodo === "B")
-
-
-/*verificarCuerpo("Caso1", listaCaso1, "A", "A", "A", 1)
-
-verificarCuerpo("Caso2", listaCaso2, "A", "A", "A", 1)
-
-listaCaso3.agregarAlFinal("B")
-verificarCuerpo("Caso3", listaCaso3, "A,B", "A", "B", 2)
-
-listaCaso4.agregarAlInicio("B")
-verificarCuerpo("Caso4", listaCaso4, "B,A", "B", "A", 2)
-
-listaCaso5.agregarAlFinal("D")
-verificarCuerpo("Caso5", listaCaso5, "A,B,C,D", "A", "D", 4)
-
-listaCaso6.agregarAlInicio("D")
-verificarCuerpo("Caso6", listaCaso6, "D,A,B,C", "D", "C", 4)
-
-verificar("Lista vacia contenido", "" ,listaVacia.aArreglo().join(","))
-verificar("Lista vacia cabeza", null, listaVacia.cabeza)
-verificar("Lista vacia cola", null, listaVacia.cola)
-verificar("Lista vacia tamanio", 0, listaVacia.tamanio)
-verificar("Lista vacia esta vacia", true, listaVacia.estaVacia())
-comprobarListaVaciaTamanio("Lista vacia" ,listaVacia)
-
-function comprobarListaVaciaTamanio(nombre, lista) {
-    let contados = 0;
-        lista.recorrer(() => { contados = contados + 1})
-        verificar(nombre + " tamanio igual a nodos reales", contados, lista.tamanio)
-}*/
+resumen();

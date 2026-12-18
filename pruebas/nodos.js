@@ -1,35 +1,49 @@
-const Nodo = require('../src/Nodo');
+// MiniReto 1: tres nodos enlazados a mano.
+const Nodo = require("../src/estructuras/Nodo");
 
-const atencionVacunacion = {motivo: "vacunacion", fecha: "02/02", veterinario: "Dra. Rios", costo: 85000}
-const nodoVacunacion = new Nodo(atencionVacunacion)
+const atencionVacunacion = { fecha: "02/02", motivo: "vacunacion", veterinario: "Dra. Rios", costo: 85000 };
+const atencionPeso = { fecha: "15/03", motivo: "control de peso", veterinario: "Dr. Gomez", costo: 40000 };
+const atencionDental = { fecha: "20/05", motivo: "limpieza dental", veterinario: "Dra. Rios", costo: 150000 };
 
-const atencionPeso = {motivo: "control de peso", fecha: "15/03", veterinario: "Dr. Gomez", costo: 40000}
-const nodoPeso = new Nodo(atencionPeso)
+const nodoVacunacion = new Nodo(atencionVacunacion);
+const nodoPeso = new Nodo(atencionPeso);
+const nodoDental = new Nodo(atencionDental);
 
-const atencionDental = {motivo: "limpieza dental", fecha: "20/05", veterinario: "Dra. Rios", costo: 150000}
-const nodoDental = new Nodo(atencionDental)
-
-const cabeza = nodoVacunacion
-nodoVacunacion.siguiente = nodoPeso
-nodoPeso.siguiente = nodoDental
+const cabeza = nodoVacunacion;
+nodoVacunacion.siguiente = nodoPeso;
+nodoPeso.siguiente = nodoDental;
 
 function pesos(valor) {
-    if (valor === null || valor === undefined) {
-        return "sin datos";
+    return `$${valor.toLocaleString("es-CO")}`;
+}
+
+function imprimirHistorial(inicio) {
+    let actual = inicio;
+    while (actual !== null) {
+        const a = actual.dato;
+        console.log(`${a.fecha}  ${a.motivo.padEnd(18)}${a.veterinario.padEnd(12)}${pesos(a.costo)}`);
+        actual = actual.siguiente;
     }
-    return `$${Math.round(valor).toLocaleString("es-CO")}`;
 }
 
-let actual = cabeza
-while (actual !== null) {
-    console.log(`${actual.dato.motivo} ${actual.dato.fecha} ${actual.dato.veterinario} ${pesos(actual.dato.costo)}`)
-    actual = actual.siguiente
+function costoTotal(inicio) {
+    let total = 0;
+    let actual = inicio;
+    while (actual !== null) {
+        total = total + actual.dato.costo;
+        actual = actual.siguiente;
+    }
+    return total;
 }
 
-let acumulador = 0
-actual = cabeza;
-while (actual !== null) {
-    acumulador = acumulador + actual.dato.costo
-    actual = actual.siguiente
-}
-console.log(`${pesos(acumulador)}`)
+console.log("Historial de Lola");
+imprimirHistorial(cabeza);
+console.log(`Costo total: ${pesos(costoTotal(cabeza))}`);
+
+console.log("\nCon el enlace de la cabeza cortado");
+nodoVacunacion.siguiente = null;
+imprimirHistorial(cabeza);
+console.log(`Costo total: ${pesos(costoTotal(cabeza))} (los otros dos nodos existen, pero ya no se alcanzan desde la cabeza)`);
+
+nodoVacunacion.siguiente = nodoPeso;
+console.log(`\nEnlace restablecido. Costo total: ${pesos(costoTotal(cabeza))}`);
