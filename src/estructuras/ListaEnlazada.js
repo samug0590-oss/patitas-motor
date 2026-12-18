@@ -188,6 +188,59 @@ class ListaEnlazada {
     }
 
 
+    // ===== MiniReto 11: versiones recursivas =====
+    // Cada metodo publico delega en una auxiliar que recibe un nodo.
+    // Caso base: nodo === null (se llego al final). Reduccion: nodo.siguiente.
+
+    tamanioRecursivo() {
+        return this._tamanioDesde(this.cabeza);
+    }
+
+    _tamanioDesde(nodo) {
+        if (nodo === null) {
+            return 0;
+        }
+        return 1 + this._tamanioDesde(nodo.siguiente);
+    }
+
+    costoTotalRecursivo() {
+        return this._costoDesde(this.cabeza);
+    }
+
+    _costoDesde(nodo) {
+        if (nodo === null) {
+            return 0;
+        }
+        return nodo.dato.costo + this._costoDesde(nodo.siguiente);
+    }
+
+    buscarRecursivo(condicion) {
+        return this._buscarDesde(this.cabeza, condicion);
+    }
+
+    _buscarDesde(nodo, condicion) {
+        if (nodo === null) {
+            return null;
+        }
+        if (condicion(nodo.dato)) {
+            return nodo.dato;
+        }
+        return this._buscarDesde(nodo.siguiente, condicion);
+    }
+
+    // Visita primero el siguiente y recien al regresar la llamada visita el actual:
+    // por eso sale primero la atencion mas reciente. Por defecto imprime fecha y motivo.
+    imprimirAlReves(visitar = (dato) => console.log(`${dato.fecha} ${dato.motivo}`)) {
+        this._alRevesDesde(this.cabeza, visitar);
+    }
+
+    _alRevesDesde(nodo, visitar) {
+        if (nodo === null) {
+            return;
+        }
+        this._alRevesDesde(nodo.siguiente, visitar);
+        visitar(nodo.dato);
+    }
 }
 
 module.exports = ListaEnlazada;
