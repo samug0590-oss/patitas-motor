@@ -1,4 +1,6 @@
 const Recepcion = require("./dominio/Recepcion");
+const RegistroClinico = require("./dominio/RegistroClinico");
+const Editor = require("./dominio/Editor");
 
 const DURACION_ATENCION = 20;
 
@@ -99,11 +101,52 @@ function imprimirReporteDeEsperas(resultados, escribir = console.log) {
     }
 }
 
+// MiniReto 8: cada atencion terminada pasa por el Editor. La de Kira se registra primero en la
+// mascota equivocada (Luna), se deshace ese cambio y se vuelve a registrar en la correcta.
+function registrarAtenciones(resultados, editor, escribir = console.log, fecha = "21/06") {
+    for (const r of resultados) {
+        const atencion = { fecha, motivo: r.motivo, veterinario: "Dra. Rios", costo: r.tipo === "Urgencia" ? 150000 : 60000 };
+        if (r.mascota === "Kira") {
+            editor.agregar("Luna", atencion);
+            escribir("  Error: la atencion de Kira se registro en Luna. Se deshace el cambio.");
+            editor.deshacer();
+        }
+        editor.agregar(r.mascota, atencion);
+    }
+}
+
+function imprimirHistoriales(registro, escribir = console.log) {
+    for (const mascota of registro.mascotas()) {
+        const motivos = registro.obtenerHistorial(mascota).aArreglo().map((a) => `${a.fecha} ${a.motivo}`);
+        escribir(`${mascota.padEnd(7)} (${motivos.length}): ${motivos.join(", ")}`);
+    }
+}
+
+function totalAtenciones(registro) {
+    let total = 0;
+    for (const mascota of registro.mascotas()) {
+        total = total + registro.cantidadAtenciones(mascota);
+    }
+    return total;
+}
 
 if (require.main === module) {
     console.log("=== SIMULACION DE LA MANANA DEL SABADO ===");
     const resultados = simular(LLEGADAS);
     imprimirReporteDeEsperas(resultados);
+    console.log("\n=== REGISTRO DE LAS ATENCIONES (con correccion) ===");
+    const registro = new RegistroClinico();
+    const editor = new Editor(registro);
+    registrarAtenciones(resultados, editor);
+
+    console.log("\n=== HISTORIALES ACTUALIZADOS ===");
+    imprimirHistoriales(registro);
+    console.log(`Total de atenciones registradas: ${totalAtenciones(registro)}`);
+
+    console.log("\n=== SALA VACIA ===");
+    const recepcion = new Recepcion();
+    const siguiente = recepcion.llamarSiguiente();
+    console.log(siguiente === null ? "No hay turnos en espera." : `Siguiente: ${siguiente.mascota}`);
 }
 
 module.exports = {
@@ -116,3 +159,4 @@ module.exports = {
     imprimirReporteDeEsperas
 };
 
+Object.assign(module.exports, { registrarAtenciones, imprimirHistoriales, totalAtenciones });
